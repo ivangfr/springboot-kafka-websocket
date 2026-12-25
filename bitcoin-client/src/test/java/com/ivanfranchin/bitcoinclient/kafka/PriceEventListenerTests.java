@@ -10,19 +10,21 @@ import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Import;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-@ExtendWith(MockitoExtension.class)
+@ExtendWith(SpringExtension.class)
+@Import(PriceEventListener.class)
 class PriceEventListenerTests {
 
-  @Mock private SimpMessagingTemplate simpMessagingTemplate;
+  @Autowired private PriceEventListener priceEventListener;
 
-  @InjectMocks private PriceEventListener priceEventListener;
+  @MockitoBean private SimpMessagingTemplate simpMessagingTemplate;
 
   @Test
   void testPricesConsumerForwardsEventToWebSocketTopic() {

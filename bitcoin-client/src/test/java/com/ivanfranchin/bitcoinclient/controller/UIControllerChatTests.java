@@ -7,17 +7,19 @@ import com.ivanfranchin.bitcoinclient.websocket.ChatMessage;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Import;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-@ExtendWith(MockitoExtension.class)
+@ExtendWith(SpringExtension.class)
+@Import(UIController.class)
 class UIControllerChatTests {
 
-  @Mock private SimpMessagingTemplate simpMessagingTemplate;
+  @Autowired private UIController uiController;
 
-  @InjectMocks private UIController uiController;
+  @MockitoBean private SimpMessagingTemplate simpMessagingTemplate;
 
   @Test
   void testAddChatCommentBroadcastsWhenToUserIsEmpty() {

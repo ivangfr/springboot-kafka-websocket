@@ -17,7 +17,7 @@ On [ivangfr.github.io](https://ivangfr.github.io:), I have compiled my Proof-of-
 ## Project Overview
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph mysql ["MySQL"]
         db[("prices")]
     end
@@ -136,10 +136,10 @@ Inside the `springboot-kafka-websocket` root folder, run the following `Maven` c
 
 - **bitcoin-client**
 
-   Environment Variable | Description |
-  ---------------------|-------------|
-   `KAFKA_HOST` | Specify host of the `Kafka` message broker to use (default `localhost`) |
-   `KAFKA_PORT` | Specify port of the `Kafka` message broker to use (default `29092`) |
+  | Environment Variable | Description |
+  |---------------------|-------------|
+  | `KAFKA_HOST` | Specify host of the `Kafka` message broker to use (default `localhost`) |
+  | `KAFKA_PORT` | Specify port of the `Kafka` message broker to use (default `29092`) |
 
 ### Start Application's Docker container
 

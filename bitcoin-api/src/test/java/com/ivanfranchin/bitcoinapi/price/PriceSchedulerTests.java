@@ -62,12 +62,11 @@ class PriceSchedulerTests {
     // Every computed price must have a value (not null) and a timestamp (not null)
     captor
         .getAllValues()
-        .forEach(
-            saved -> {
-              assertThat(saved.getValue()).isNotNull();
-              assertThat(saved.getTimestamp()).isNotNull();
-              // Value is the current price ± up to 100, scaled to 2dp
-              assertThat(saved.getValue().scale()).isEqualTo(2);
-            });
+        .forEach(saved -> {
+          assertThat(saved.getValue()).isNotNull();
+          assertThat(saved.getTimestamp()).isNotNull();
+          // Value is the current price ± up to 100, scaled to 2dp
+          assertThat(saved.getValue().scale()).isEqualTo(2);
+        });
   }
 }

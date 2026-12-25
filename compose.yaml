@@ -1,7 +1,7 @@
 services:
 
   mysql:
-    image: 'mysql:9.7.1'
+    image: 'mysql:9.7.4'
     container_name: 'mysql'
     restart: 'unless-stopped'
     ports:
@@ -50,7 +50,7 @@ services:
       retries: 5
 
   kafdrop:
-    image: 'obsidiandynamics/kafdrop:4.2.0'
+    image: 'obsidiandynamics/kafdrop:4.3.1'
     container_name: 'kafdrop'
     restart: 'unless-stopped'
     depends_on:
